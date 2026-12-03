@@ -55,7 +55,7 @@ def resize_background(event):
 
 def choose_background():
     global background_source, background_size
-
+###choose image path
     image_path = filedialog.askopenfilename(
         title="Choose a background image",
         filetypes=[
@@ -63,14 +63,8 @@ def choose_background():
             ("All files", "*.*"),
         ],
     )
+###open that image path, if not valid, exit the function
     if not image_path:
-        return
-
-    try:
-        with Image.open(image_path) as image:
-            background_source = image.copy()
-    except (OSError, ValueError) as error:
-        messagebox.showerror("Unable to load image", str(error), parent=root)
         return
 
     background_size = None
@@ -109,21 +103,14 @@ def toggle_timer():
             timer_update_id = None
         timer_label.pack_forget()
         difference = abs(elapsed - goal)
-        if difference == 0:
+        if difference <= 0.1:
             message_label.configure(
                 text=(
                     f"Your time: {elapsed:.2f} seconds\n"
                     f"Perfect timing!"
                 )
             )
-        elif difference <= 1:
-            message_label.configure(
-                text=(
-                    f"Your time: {elapsed:.2f} seconds\n"
-                    f"You were {difference:.2f} seconds away!\n"
-                )
-            )
-        else:
+        else : 
             message_label.configure(
                 text=(
                     f"Your time: {elapsed:.2f} seconds\n"
